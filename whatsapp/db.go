@@ -58,6 +58,10 @@ func InitAppDB() *sql.DB {
 		is_from_me BOOLEAN,
 		status TEXT,
 		timestamp INTEGER,
+		media_type TEXT DEFAULT '',
+		media_url TEXT DEFAULT '',
+		media_path TEXT DEFAULT '',
+		raw_message BLOB,
 		FOREIGN KEY(chat_jid) REFERENCES chats(jid) ON DELETE CASCADE
 	);`
 
@@ -65,6 +69,12 @@ func InitAppDB() *sql.DB {
 	if err != nil {
 		log.Fatalf("Failed to create tables: %v", err)
 	}
+
+	// Migrations for existing databases
+	_, _ = db.Exec("ALTER TABLE messages ADD COLUMN media_type TEXT DEFAULT ''")
+	_, _ = db.Exec("ALTER TABLE messages ADD COLUMN media_url TEXT DEFAULT ''")
+	_, _ = db.Exec("ALTER TABLE messages ADD COLUMN media_path TEXT DEFAULT ''")
+	_, _ = db.Exec("ALTER TABLE messages ADD COLUMN raw_message BLOB")
 
 	log.Println("[System] Database wakaru_data.db is ready to use!")
 	return db

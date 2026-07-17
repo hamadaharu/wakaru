@@ -77,3 +77,26 @@ func (kc *KaruClient) ConnectWA() string {
 
 	return "Connection process is running in the background..."
 }
+
+func (kc *KaruClient) LogoutWA() string {
+	if kc.client == nil {
+		return "ERROR: Client not initialized"
+	}
+
+	err := kc.client.Logout(kc.ctx)
+	if err != nil {
+		return fmt.Sprintf("Logout failed: %v", err)
+	}
+
+	kc.client.Disconnect()
+
+	// Clean up application data so the next login starts fresh
+	if kc.appDB != nil {
+		kc.appDB.Exec("DELETE FROM messages; DELETE FROM chat_categories; DELETE FROM chats; DELETE FROM categories; DELETE FROM contacts;")
+	}
+
+	// Notify frontend
+	runtime.EventsEmit(kc.ctx, "wa-logout", true)
+
+	return "OK"
+}
