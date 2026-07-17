@@ -20,8 +20,10 @@
   let chatMessages: any[] = [];
   let isLoadingChat = false;
   
+  let isSyncing = false;
+  let syncProgress = 0;
+
   // Input State
-  let inputText = "";
   let isSending = false;
 
   onMount(async () => {
@@ -34,6 +36,21 @@
       statusText = "Connected! 🚀";
       currentScreen = "chat";
       loadSidebar(); 
+    });
+
+    EventsOn("wa-history-sync", (progress) => {
+      isSyncing = true;
+      syncProgress = progress;
+      if (progress >= 100) {
+        setTimeout(() => {
+          isSyncing = false;
+          loadSidebar();
+        }, 1500);
+      }
+    });
+
+    EventsOn("wa-logout", () => {
+      window.location.reload();
     });
 
     EventsOn("wa-message", (data) => {
@@ -108,11 +125,9 @@
     }
   }
 
-  async function handleSend() {
-    if (!inputText.trim() || !activeChat || isSending) return;
+  async function handleSend(textToSend: string) {
+    if (!textToSend.trim() || !activeChat || isSending) return;
 
-    const textToSend = inputText;
-    inputText = ""; 
     isSending = true;
 
     try {
@@ -121,7 +136,6 @@
         await refreshActiveChat();
         await loadSidebar();
       } else {
-        inputText = textToSend; 
         alert("Failed to send: " + result);
       }
     } catch (err) {
@@ -144,6 +158,8 @@
       {statusText} 
       {activeChat} 
       {selectChat} 
+      {isSyncing}
+      {syncProgress}
     />
     <ChatArea 
       {activeChat}
@@ -151,7 +167,6 @@
       {chatList}
       {chatMessages}
       {isLoadingChat}
-      bind:inputText={inputText}
       {isSending}
       {handleSend}
     />

@@ -1,25 +1,7 @@
 <script lang="ts">
-  import QRCode from 'qrcode';
-  import { onMount } from 'svelte';
+  import QRCode from '@castlenine/svelte-qrcode';
 
   export let qrString: string = "";
-  
-  let qrDataUrl = "";
-
-  $: if (qrString) {
-    QRCode.toDataURL(qrString, {
-      width: 264,
-      margin: 1,
-      color: {
-        dark: '#111b21',
-        light: '#ffffff'
-      }
-    }).then(url => {
-      qrDataUrl = url;
-    }).catch(err => {
-      console.error(err);
-    });
-  }
 </script>
 
 <div class="flex flex-col items-center justify-center w-screen h-screen bg-[#111b21] relative overflow-hidden">
@@ -38,14 +20,14 @@
       </ol>
       
       <div class="mt-auto pt-10">
-        <a href="#" class="text-[#00a884] text-sm hover:underline">Need help to get started?</a>
+        <button class="text-[#00a884] text-sm hover:underline">Need help to get started?</button>
       </div>
     </div>
     
     <div class="w-[400px] flex flex-col items-center justify-center border-l border-[#222d34] bg-[#222d34] relative">
-      {#if qrDataUrl}
+      {#if qrString}
         <div class="bg-white p-2 rounded shadow-sm">
-          <img src={qrDataUrl} alt="WhatsApp QR Code" class="w-[264px] h-[264px]" />
+          <QRCode data={qrString} size={264} padding={0} color="#111b21" />
         </div>
       {:else}
         <div class="w-[264px] h-[264px] bg-[#2a3942] rounded flex items-center justify-center">

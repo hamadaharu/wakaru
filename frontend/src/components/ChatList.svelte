@@ -5,6 +5,9 @@
   export let statusText: string = "";
   export let activeChat: string | null = null;
   export let selectChat: (jid: string, type: string) => void;
+  
+  export let isSyncing: boolean = false;
+  export let syncProgress: number = 0;
 </script>
 
 <section class="flex flex-col w-[400px] bg-[#111b21] border-r border-[#222d34] flex-shrink-0">
@@ -29,9 +32,21 @@
     <button class="px-3 py-1 text-sm bg-[#202c33] text-[#8696a0] rounded-full">Groups</button>
   </div>
 
+  {#if isSyncing}
+    <div class="px-4 py-3 bg-[#111b21] border-b border-[#222d34]">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-semibold text-[#00a884]">Downloading Messages...</span>
+        <span class="text-xs text-[#8696a0]">{syncProgress}%</span>
+      </div>
+      <div class="w-full bg-[#202c33] rounded-full h-1">
+        <div class="bg-[#00a884] h-1 rounded-full transition-all duration-300" style="width: {syncProgress}%"></div>
+      </div>
+    </div>
+  {/if}
+
   <!-- Chat List Loop -->
   <div class="flex-1 overflow-y-auto">
-    {#if chatList.length === 0}
+    {#if chatList.length === 0 && !isSyncing}
       <p class="text-center text-[#8696a0] text-sm mt-10">{statusText}</p>
     {/if}
 
@@ -65,3 +80,20 @@
     {/each}
   </div>
 </section>
+
+<style>
+  /* Thin and elegant scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #374045;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+</style>
