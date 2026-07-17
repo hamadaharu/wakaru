@@ -5,9 +5,15 @@ import {context} from '../models';
 
 export function ConnectWA():Promise<string>;
 
+export function DownloadMedia(arg1:string):Promise<string>;
+
 export function GetChats():Promise<Array<whatsapp.ChatItem>>;
 
+export function GetLocalFileBase64(arg1:string):Promise<string>;
+
 export function GetMessages(arg1:string):Promise<Array<whatsapp.MessageItem>>;
+
+export function LogoutWA():Promise<string>;
 
 export function SendMessage(arg1:string,arg2:string):Promise<string>;
 

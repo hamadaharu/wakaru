@@ -6,12 +6,24 @@ export function ConnectWA() {
   return window['go']['whatsapp']['KaruClient']['ConnectWA']();
 }
 
+export function DownloadMedia(arg1) {
+  return window['go']['whatsapp']['KaruClient']['DownloadMedia'](arg1);
+}
+
 export function GetChats() {
   return window['go']['whatsapp']['KaruClient']['GetChats']();
 }
 
+export function GetLocalFileBase64(arg1) {
+  return window['go']['whatsapp']['KaruClient']['GetLocalFileBase64'](arg1);
+}
+
 export function GetMessages(arg1) {
   return window['go']['whatsapp']['KaruClient']['GetMessages'](arg1);
+}
+
+export function LogoutWA() {
+  return window['go']['whatsapp']['KaruClient']['LogoutWA']();
 }
 
 export function SendMessage(arg1, arg2) {

@@ -29,6 +29,9 @@ export namespace whatsapp {
 	    is_from_me: boolean;
 	    status: string;
 	    timestamp: number;
+	    media_type: string;
+	    media_url: string;
+	    media_path: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new MessageItem(source);
@@ -42,6 +45,9 @@ export namespace whatsapp {
 	        this.is_from_me = source["is_from_me"];
 	        this.status = source["status"];
 	        this.timestamp = source["timestamp"];
+	        this.media_type = source["media_type"];
+	        this.media_url = source["media_url"];
+	        this.media_path = source["media_path"];
 	    }
 	}
 
